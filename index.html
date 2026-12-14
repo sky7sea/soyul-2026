@@ -19,11 +19,26 @@
       height: 100dvh;
       margin: 0;
       padding: 0;
+      --fb-bg: #fff;
     }
   </style>
 </head>
 <body>
-  <div id="book" data-pdflipbook="https://pub-a54f177cbf024887a97a8e75fcda68e0.r2.dev/prsp.pdf" style="height:100vh;height:100dvh"></div>
+  <div id="book"></div>
   <script src="pdflipbook.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      PDFlipbook.create(document.querySelector('#book'), {
+        url: 'https://pub-a54f177cbf024887a97a8e75fcda68e0.r2.dev/prsp.pdf',
+        duration: 650,
+        cornerFold: true,
+        arrows: true,
+        pageNumbers: false,
+        controls: false,
+        displayMode: 'auto',
+        shadow: 'none'
+      });
+    });
+  </script>
 </body>
 </html>
