@@ -900,14 +900,30 @@
     this._pageTurn('back');
   };
 
+  //PDFlipbook.prototype._pageTurn = function (dir) {
+  //  var k = this._beginFlip(dir);
+  //  if (k === null) return;
+  //  var self = this;
+  //  this._beginShadowLerp(dir);
+  //  this._animateTo(k, dir === 'fwd' ? -180 : 0, dir, function () { self._commit(dir, true); });
+  //};
   PDFlipbook.prototype._pageTurn = function (dir) {
     var k = this._beginFlip(dir);
     if (k === null) return;
-    var self = this;
-    this._beginShadowLerp(dir);
-    this._animateTo(k, dir === 'fwd' ? -180 : 0, dir, function () { self._commit(dir, true); });
-  };
 
+    // Prepare the moving page and book shadow
+    this._beginShadowLerp(dir);
+
+    // Start a real paper-fold animation
+    this._foldStart(dir, k, true);
+
+    // Start from the bottom outer corner
+    this._foldRender(this.pageW, this.pageH);
+
+    // Animate the paper folding over the next page
+    this._foldAnimate(true);
+};
+  
   // single mode: an animated peel of the lone page (button / key / tap)
   PDFlipbook.prototype._singleTurn = function (dir) {
     if (this.anim) this._finishAnim(true);
